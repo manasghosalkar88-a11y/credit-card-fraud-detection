@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis | AI Fraud Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div class="overlay">
+        <header>
+            <div class="logo">AEGIS.AI</div>
+            <nav>
+                <a href="/" class="active">Predict</a>
+                <a href="/dashboard">Dashboard</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero glass-card">
+                <h1>Neural Fraud <br><span style="color: var(--primary)">Shield</span></h1>
+                <p class="subtitle">Next-gen banking security powered by advanced machine learning models. Real-time transaction validation for financial integrity.</p>
+                
+                <form id="prediction-form" class="prediction-form-wrapper">
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                        <button type="button" class="btn-primary" style="margin-top:0; flex: 1; background: rgba(255,255,255,0.1); color: white; border: 1px solid var(--glass-border);" onclick="randomizeData()">Randomize Features</button>
+                        <button type="submit" class="btn-primary" style="margin-top:0; flex: 2;">Analyze Transaction</button>
+                    </div>
+                    
+                    <div class="prediction-form">
+                        <!-- Amount and first few V features -->
+                        <div class="input-group">
+                            <label for="Amount">Transaction Amount ($)</label>
+                            <input type="number" step="0.01" id="Amount" name="Amount" placeholder="e.g. 150.00" required value="85.40">
+                        </div>
+                    <!-- V1 to V28 Grid -->
+                    <script>
+                        const form = document.currentScript.parentElement;
+                        for(let i=1; i<=28; i++) {
+                            const div = document.createElement('div');
+                            div.className = 'input-group';
+                            div.innerHTML = `
+                                <label for="V${i}">Feature V${i}</label>
+                                <input type="number" step="0.0001" id="V${i}" name="V${i}" value="${(Math.random() * 2 - 1).toFixed(4)}">
+                            `;
+                            form.appendChild(div);
+                        }
+                    </script>
+                    
+                    </div>
+                </form>
+
+                <div class="loader" id="loader"></div>
+
+                <div id="result-container">
+                    <div id="result-badge" class="result-badge"></div>
+                    <p id="result-details" class="subtitle"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function randomizeData() {
+            const inputs = document.querySelectorAll('.prediction-form input');
+            inputs.forEach(input => {
+                if(input.id === 'Amount') {
+                    input.value = (Math.random() * 500).toFixed(2);
+                } else {
+                    input.value = (Math.random() * 4 - 2).toFixed(4);
+                }
+            });
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/three_scene.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
